@@ -111,9 +111,9 @@ function crossPath(c, x, y) {
   c.moveTo(x + 11, y); c.arc(x, y, 11, 0, Math.PI * 2);
 }
 function ring(c, d, age) {
-  const rx = d.rx + 12, ry = d.ry + 10;
+  const rx = d.rx + 7, ry = d.ry + 6;
   const sweep = Math.PI * 2 * age;
-  for (const [color, lw] of [[CREAM, 11], [CORAL, 6]]) {
+  for (const [color, lw] of [[CREAM, 9], [CORAL, 4.8]]) {
     c.beginPath();
     c.ellipse(d.x, d.y, rx, ry, -0.06, -Math.PI / 2, -Math.PI / 2 + sweep);
     c.strokeStyle = color; c.lineWidth = lw; c.lineCap = 'round'; c.stroke();
@@ -199,7 +199,7 @@ function sceneComplete() {
   showOverlay(
     '<div class="stamp">PROOF APPROVED</div>' +
     '<p>' + SCENES[state.scene].name + ' — all seven drifts circled.<br>' +
-    'Speed bonus <b>+' + state.bonus + '</b> · Score <b>' + state.score + '</b></p>' +
+    'Total <b>' + state.score + '</b> (includes +' + state.bonus + ' speed bonus)</p>' +
     '<button class="big-btn" id="nextBtn">' + (last ? 'See the final proof →' : 'Next postcard →') + '</button>'
   );
   $('nextBtn').addEventListener('click', () => (last ? finalScreen() : startScene(state.scene + 1)));
@@ -318,10 +318,12 @@ if (SHOT) {
   if (params.has('complete') || n === 7) {
     state.playing = false;
     state.bonus = Math.max(0, Math.round(180 - state.sceneElapsed));
+    state.score += state.bonus;
+    refreshHud(false);
     showOverlay(
       '<div class="stamp">PROOF APPROVED</div>' +
       '<p>' + SCENES[state.scene].name + ' — all seven drifts circled.<br>' +
-      'Speed bonus <b>+' + state.bonus + '</b> · Score <b>' + state.score + '</b></p>' +
+      'Total <b>' + state.score + '</b> (includes +' + state.bonus + ' speed bonus)</p>' +
       '<button class="big-btn">Next postcard →</button>'
     );
   }

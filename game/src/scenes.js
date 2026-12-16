@@ -130,10 +130,14 @@ function drawCrabShack(c, B, t) {
   for (let i = 0; i < 12; i++) {
     const x = 72 + i * 43;
     if (B && i === 7) {
-      c.fillStyle = TEAL; c.fillRect(x, 140, 43, 100);
-      for (let ry = 0; ry < 4; ry++) for (let rx = 0; rx < 3; rx++) {
-        c.beginPath(); c.arc(x + 8 + rx * 14, 158 + ry * 20, 8, 0, Math.PI);
-        c.fillStyle = YOLK; c.fill(); c.strokeStyle = INK; c.lineWidth = 2.6; c.stroke();
+      // scallop-patterned fabric panel, same footprint as the plain panel
+      c.fillStyle = CREAM; c.fillRect(x, 140, 43, 100);
+      for (let ry = 0; ry < 4; ry++) for (let rx = -1; rx < 3; rx++) {
+        const sx = x + 11 + rx * 22 + (ry % 2) * 11, sy = 158 + ry * 17;
+        c.beginPath(); c.arc(sx, sy, 10.5, 0, Math.PI);
+        c.fillStyle = '#ffd9c4'; c.fill();
+        c.strokeStyle = CORAL; c.lineWidth = 3.6; c.stroke();
+        circ(c, sx, sy + 5, 2.2, INK, 0);
       }
     } else if (i % 2 === 0) { c.fillStyle = CORAL; c.fillRect(x, 140, 43, 100); }
   }
@@ -334,8 +338,8 @@ function drawOctopusOrgan(c, B, t) {
   // music stand + sheet music (position diff)
   seg(c, 320, 452, 320, 408, INK, 6);
   seg(c, 292, 452, 320, 434, INK, 5); seg(c, 348, 452, 320, 434, INK, 5);
-  const sheetX = B ? 352 : 232;
-  c.save(); c.translate(sheetX + 36, 382); c.rotate(B ? 0.07 : -0.07);
+  const sheetX = B ? 322 : 246;
+  c.save(); c.translate(sheetX + 36, 370); c.rotate(B ? 0.13 : -0.13);
   rr(c, -36, -30, 72, 60, 5, CREAM, 4.5);
   for (let r = 0; r < 3; r++) {
     seg(c, -26, -16 + r * 16, 26, -16 + r * 16, '#9a8fb8', 2.5);
@@ -467,7 +471,7 @@ function drawMoonwheel(c, B, t) {
   }
   label(c, 'TIDE', 552, 219, 13, TEAL, '"Trebuchet MS", sans-serif');
   const handA = B ? 0 : -Math.PI / 2;
-  seg(c, 552, 196, 552 + Math.cos(handA) * 30, 196 + Math.sin(handA) * 30, CORAL, 7);
+  seg(c, 552, 196, 552 + Math.cos(handA) * 30, 196 + Math.sin(handA) * 30, CORAL, 9.5);
   seg(c, 552, 196, 552 - 20, 196 + 16, INK, 5);
   circ(c, 552, 196, 6, INK, 0);
   poly(c, [[522, 254], [582, 254], [552, 230]], TEAL, 5);
@@ -493,37 +497,37 @@ const SCENES = [
   {
     name: 'Crab Shack Cook-Off', draw: drawCrabShack,
     diffs: [
-      { id: 'bow', x: 330, y: 156, rx: 52, ry: 34, label: 'bow tie color' },
-      { id: 'bell', x: 502, y: 322, rx: 46, ry: 42, label: 'service bell' },
-      { id: 'lemon', x: 196, y: 312, rx: 48, ry: 44, label: 'lemon slice' },
-      { id: 'pennants', x: 201, y: 82, rx: 46, ry: 40, label: 'missing pennant' },
-      { id: 'awning', x: 394, y: 184, rx: 40, ry: 42, label: 'awning pattern' },
-      { id: 'jar', x: 488, y: 414, rx: 64, ry: 42, label: 'tip jar cubby' },
-      { id: 'sign', x: 163, y: 253, rx: 82, ry: 40, label: 'sign lettering' },
+      { id: 'bow', x: 330, y: 156, rx: 42, ry: 24, label: 'bow tie color' },
+      { id: 'bell', x: 502, y: 320, rx: 44, ry: 28, label: 'service bell' },
+      { id: 'lemon', x: 202, y: 308, rx: 34, ry: 30, label: 'lemon slice' },
+      { id: 'pennants', x: 201, y: 82, rx: 32, ry: 28, label: 'missing pennant' },
+      { id: 'awning', x: 394, y: 184, rx: 26, ry: 40, label: 'awning pattern' },
+      { id: 'jar', x: 488, y: 412, rx: 54, ry: 32, label: 'tip jar cubby' },
+      { id: 'sign', x: 163, y: 253, rx: 80, ry: 34, label: 'sign lettering' },
     ],
   },
   {
     name: 'Octopus Organ', draw: drawOctopusOrgan,
     diffs: [
-      { id: 'lamp', x: 66, y: 196, rx: 44, ry: 46, label: 'buoy lamp color' },
-      { id: 'cymbal', x: 470, y: 304, rx: 58, ry: 40, label: 'cymbal' },
-      { id: 'star', x: 575, y: 244, rx: 44, ry: 42, label: 'booth star' },
-      { id: 'pipes', x: 358, y: 132, rx: 36, ry: 78, label: 'organ pipes' },
-      { id: 'drum', x: 146, y: 362, rx: 62, ry: 34, label: 'drumhead pattern' },
-      { id: 'sheet', x: 320, y: 382, rx: 92, ry: 44, label: 'sheet music side' },
-      { id: 'solo', x: 120, y: 85, rx: 80, ry: 42, label: 'sign lettering' },
+      { id: 'lamp', x: 66, y: 196, rx: 36, ry: 36, label: 'buoy lamp color' },
+      { id: 'cymbal', x: 470, y: 304, rx: 50, ry: 22, label: 'cymbal' },
+      { id: 'star', x: 575, y: 240, rx: 30, ry: 30, label: 'booth star' },
+      { id: 'pipes', x: 358, y: 150, rx: 22, ry: 72, label: 'organ pipes' },
+      { id: 'drum', x: 146, y: 362, rx: 58, ry: 26, label: 'drumhead pattern' },
+      { id: 'sheet', x: 320, y: 370, rx: 78, ry: 36, label: 'sheet music side' },
+      { id: 'solo', x: 120, y: 85, rx: 78, ry: 34, label: 'sign lettering' },
     ],
   },
   {
     name: 'Moonwheel Pier', draw: drawMoonwheel,
     diffs: [
-      { id: 'gondola', x: 428, y: 206, rx: 46, ry: 44, label: 'gondola color' },
-      { id: 'gull', x: 104, y: 82, rx: 66, ry: 44, label: 'gull' },
-      { id: 'flag', x: 578, y: 272, rx: 48, ry: 40, label: 'kiosk flag' },
-      { id: 'bulbs', x: 126, y: 418, rx: 104, ry: 50, label: 'arch bulbs' },
-      { id: 'hub', x: 282, y: 238, rx: 48, ry: 48, label: 'hub emblem' },
-      { id: 'clock', x: 552, y: 196, rx: 52, ry: 52, label: 'tide clock hand' },
-      { id: 'tide', x: 536, y: 76, rx: 90, ry: 40, label: 'sign lettering' },
+      { id: 'gondola', x: 428, y: 212, rx: 32, ry: 28, label: 'gondola color' },
+      { id: 'gull', x: 104, y: 82, rx: 60, ry: 32, label: 'gull' },
+      { id: 'flag', x: 580, y: 264, rx: 34, ry: 24, label: 'kiosk flag' },
+      { id: 'bulbs', x: 126, y: 408, rx: 78, ry: 30, label: 'arch bulbs' },
+      { id: 'hub', x: 282, y: 238, rx: 38, ry: 38, label: 'hub emblem' },
+      { id: 'clock', x: 552, y: 196, rx: 46, ry: 46, label: 'tide clock hand' },
+      { id: 'tide', x: 536, y: 76, rx: 88, ry: 34, label: 'sign lettering' },
     ],
   },
 ];
